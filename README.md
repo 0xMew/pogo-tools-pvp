@@ -9,7 +9,7 @@ The bot acts as a opponent - the user has to fight manually (it takes 3 clicks)
 
 - Python 3.8 or higher
 - MuMu Emulator v2.7.23 (Android 6)
-- If using the pre-calibrated script, MuMu resolution has to be 1280x640, DPI 213
+- If using the pre-calibrated script, MuMu resolution has to be custom -  1280x640, DPI 213
 
 ## Installation
 
@@ -87,10 +87,11 @@ Edit these values at the top of `bot.py`:
 
 ```
 pogo-tools/
-├── bot.py              # Main bot script
+├── bot.py              # Calibration bot script
+├── bot2.py             # Main bot script
 ├── requirements.txt    # Python dependencies
 ├── README.md           # This documentation
-└── screens/            # Template images
+└── screens/            # Template images (you need to do your own screenshots)
     ├── part_1.png
     ├── part_2.png
     ├── part_3.png
