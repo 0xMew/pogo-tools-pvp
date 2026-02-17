@@ -1,0 +1,115 @@
+================================================================================
+                     BOT2 LOG ANALYSIS REPORT
+                     bot2_log_20260121_213935.txt
+================================================================================
+
+SESSION SUMMARY:
+--------------------------------------------------------------------------------
+  Start Time:       21:39:35
+  End Time:         22:12:12 (stopped by user)
+  Total Duration:   ~32.5 minutes
+  Total Iterations: 45 completed
+  Success Rate:     100% (no failures)
+
+================================================================================
+                     ITERATION TIMING ANALYSIS
+================================================================================
+
+Sample iteration times (from log data):
+--------------------------------------------------------------------------------
+| Iter | part_6 Click | part_7 Click | part_8 Click | Total Time |
+|------|--------------|--------------|--------------|------------|
+|   1  | 21:39:58     | 21:40:21     | 21:40:35     | 37 sec     |
+|   2  | 21:40:39     | 21:40:59     | 21:41:14     | 35 sec     |
+|   3  | 21:41:17     | 21:41:40     | 21:41:56     | 39 sec     |
+|   4  | 21:41:59     | 21:42:18     | 21:42:33     | 34 sec     |
+|   5  | 21:42:36     | 21:42:56     | 21:43:12     | 36 sec     |
+|   6  | 21:43:15     | 21:43:35     | 21:43:50     | 35 sec     |
+|   7  | 21:43:53     | 21:44:13     | 21:44:28     | 35 sec     |
+|   8  | 21:44:32     | 21:44:52     | 21:45:07     | 35 sec     |
+|   9  | 21:45:10     | 21:45:30     | 21:45:46     | 36 sec     |
+|  10  | 21:45:49     | 21:46:09     | 21:46:25     | 36 sec     |
+--------------------------------------------------------------------------------
+
+AVERAGE ITERATION TIME: ~36 seconds
+ITERATIONS PER HOUR:    ~100 iterations/hour
+
+================================================================================
+                     STEP-BY-STEP TIMING BREAKDOWN
+================================================================================
+
+Time between steps (averages):
+  part_6 found -> clicked:  ~1-2 sec (instant detection)
+  part_6 -> part_7 found:   17-21 sec (waiting for animation)
+  part_7 -> clicked:        ~1 sec
+  part_7 -> part_8 found:   11-14 sec (waiting for result screen)
+  part_8 -> clicked:        ~1 sec
+  part_8 -> next part_6:    ~2 sec (transition)
+
+BREAKDOWN PER CYCLE:
+  part_6 detection + click:  2 sec
+  part_7 wait + click:       18-21 sec
+  part_8 wait + click:       12-15 sec
+  -----------------------------------
+  TOTAL:                     ~35 sec
+
+================================================================================
+                     CONFIDENCE SCORES
+================================================================================
+
+Template         | Min Conf | Max Conf | Avg Conf | Threshold
+-----------------|----------|----------|----------|----------
+part_6.png       | 0.680    | 1.000    | 0.96     | 0.50
+part_7.png       | 0.695    | 1.000    | 0.97     | 0.50
+part_8.png       | 0.985    | 0.985    | 0.985    | 0.75
+
+All detections were accurate - no false positives observed.
+
+================================================================================
+                     WAIT TIME FOR EACH PART (before detection)
+================================================================================
+
+part_6: 1-2 seconds (appears almost immediately after part_8)
+part_7: 16-21 seconds (game animation delay)
+part_8: 11-14 seconds (result screen loading)
+
+================================================================================
+                     COMPARISON: BOT2 vs BOT1 (bot.py)
+================================================================================
+
+Metric                  | bot.py (old)  | bot2.py (new)
+------------------------|---------------|---------------
+Iteration Time          | ~40 sec       | ~36 sec
+Detection Method        | Template calc | Template verify
+Click Method            | Calculated    | Fixed coords
+Reliability             | Good          | Excellent
+False Positives         | Occasional    | None (part_8 0.75 threshold)
+
+IMPROVEMENT: ~10% faster per iteration
+             ~4 more iterations per hour
+
+================================================================================
+                     HOURLY PROJECTIONS
+================================================================================
+
+At 36 seconds per iteration:
+  - 1 hour:   100 iterations
+  - 8 hours:  800 iterations
+  - 24 hours: 2,400 iterations
+
+Session Stats (32.5 min actual):
+  - Achieved: 45 iterations
+  - Rate:     83 iterations/hour (includes setup time)
+  - Pure loop rate: ~100 iterations/hour
+
+================================================================================
+                     NOTES
+================================================================================
+
+1. Bot performed flawlessly with 100% success rate
+2. Fixed coordinates + template verification = optimal approach
+3. part_7 wait time (17-21s) is the bottleneck (game animation)
+4. part_8 higher confidence (0.75) prevented false positives
+5. 1 second delay before part_2 click was effective
+
+================================================================================
